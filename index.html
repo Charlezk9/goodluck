@@ -96,7 +96,7 @@ const user=id&&users[id];
 const nameText=params.get('name')||(user&&user.name)||'';
 if(nameText)get('#who').textContent=nameText.slice(0,18)+'同学';
 const photoDir=id&&/^[a-zA-Z0-9_-]+$/.test(id)?'users/'+id+'/':null;
-let photos=[],opened=false,firstReady;
+let photos=[],opened=false,allReady;
 function load(n){
  if(!photoDir)return Promise.resolve(false);
  return new Promise(resolve=>{
@@ -110,7 +110,7 @@ function load(n){
  tryNext()
  })
 }
-firstReady=load(1);
+allReady=(async()=>{const ok=await load(1);if(ok)for(let i=2;i<=100;i++)if(!await load(i))break;return ok})();
 function build(){
  const caps=(user&&user.captions)||[];
  const order=user&&user.order;
@@ -140,7 +140,7 @@ function build(){
  foot.innerHTML='<p class="wave">〰〰〰</p><span>会的全对，蒙的也全对</span><span class="ending">The Ending</span>';
  list.appendChild(foot);
 }
-firstReady.then(async ok=>{if(ok){for(let i=2;i<=100;i++)if(!await load(i))break;build()}});
+allReady.then(ok=>{if(ok&&!opened)build()});
 function play(){music.play().catch(()=>{sound.textContent=music.error?'未找到可播放的音乐':'♫ 点此播放'})}
 music.onplaying=()=>sound.textContent='Ⅱ 暂停音乐';
 music.onpause=()=>sound.textContent='♫ 播放音乐';
@@ -149,7 +149,7 @@ get('#start').onclick=async()=>{
  if(opened)return;opened=true;
  play();get('main').style.display='none';album.hidden=false;sound.hidden=false;album.scrollTop=0;
  list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">请稍后，还有新的资源…</p></div>';
- if(!await firstReady){music.pause();list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">'+(photoDir?'照片加载失败了，刷新页面试试':'请通过 ?id=hry 或 ?id=ypy 打开本页面')+'</p></div>';return}
+ if(!await allReady){music.pause();list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">'+(photoDir?'照片加载失败了，刷新页面试试':'请通过 ?id=hry 或 ?id=ypy 打开本页面')+'</p></div>';return}
  build()
 };
 </script>
