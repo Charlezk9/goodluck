@@ -41,6 +41,7 @@ svg.hero{display:block;margin:14px auto;width:min(52vw,29vh,220px)}
 
 .album-foot{display:flex;flex-direction:column;align-items:center;gap:8px;color:#637274;font-size:13px;padding:4px 0 10px}
 .album-foot .wave{margin:0;color:#228b9b;font-size:18px;letter-spacing:2px}
+.album-foot .ending{font:bold 12px monospace;letter-spacing:.35em;color:#256575;border-top:1.5px dashed #143650;padding-top:10px;margin-top:4px}
 
 #sound{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:5;background:#fffef5;border:2px solid #143650;border-radius:30px;padding:9px 15px;font-size:13px;box-shadow:0 3px 0 #143650}
 #sound:active{transform:translateY(2px);box-shadow:none}
@@ -136,7 +137,7 @@ function build(){
  });
  const foot=document.createElement('div');
  foot.className='album-foot';
- foot.innerHTML='<p class="wave">〰〰〰</p><span>会的全对，蒙的也全对</span>';
+ foot.innerHTML='<p class="wave">〰〰〰</p><span>会的全对，蒙的也全对</span><span class="ending">The Ending</span>';
  list.appendChild(foot);
 }
 firstReady.then(async ok=>{if(ok){for(let i=2;i<=100;i++)if(!await load(i))break;build()}});
@@ -147,7 +148,7 @@ sound.onclick=()=>music.paused?play():music.pause();
 get('#start').onclick=async()=>{
  if(opened)return;opened=true;
  play();get('main').style.display='none';album.hidden=false;sound.hidden=false;album.scrollTop=0;
- list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">正在装入好运…</p></div>';
+ list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">请稍后，还有新的资源…</p></div>';
  if(!await firstReady){music.pause();list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">'+(photoDir?'照片加载失败了，刷新页面试试':'请通过 ?id=hry 或 ?id=ypy 打开本页面')+'</p></div>';return}
  build()
 };
