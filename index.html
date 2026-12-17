@@ -99,7 +99,7 @@ let photos=[],opened=false,firstReady;
 function load(n){
  if(!photoDir)return Promise.resolve(false);
  return new Promise(resolve=>{
- const pic=new Image(), formats=['png','jpg','webp','jpeg'];
+ const pic=new Image(), formats=['jpg','webp','png','jpeg'];
  function tryNext(){
  if(!formats.length){resolve(false);return}
  pic.src=photoDir+n+'.'+formats.shift()
@@ -145,9 +145,11 @@ music.onplaying=()=>sound.textContent='Ⅱ 暂停音乐';
 music.onpause=()=>sound.textContent='♫ 播放音乐';
 sound.onclick=()=>music.paused?play():music.pause();
 get('#start').onclick=async()=>{
- play();get('#tip').textContent='正在打开…';
- if(!await firstReady){music.pause();get('#tip').textContent=photoDir?'请放入 '+photoDir+'1.png 或 1.jpg 后刷新':'请通过 ?id=hry 或 ?id=ypy 打开本页面';return}
- opened=true;get('main').style.display='none';album.hidden=false;sound.hidden=false;album.scrollTop=0;build()
+ if(opened)return;opened=true;
+ play();get('main').style.display='none';album.hidden=false;sound.hidden=false;album.scrollTop=0;
+ list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">正在装入好运…</p></div>';
+ if(!await firstReady){music.pause();list.innerHTML='<div class="album-head"><small>GOOD LUCK · SPECIAL DELIVERY</small><p class="sub">'+(photoDir?'照片加载失败了，刷新页面试试':'请通过 ?id=hry 或 ?id=ypy 打开本页面')+'</p></div>';return}
+ build()
 };
 </script>
 </html>
